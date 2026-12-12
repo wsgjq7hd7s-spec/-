@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- 検索に出さない（家族だけのページ） -->
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="format-detection" content="telephone=no, email=no, address=no">
+  <meta name="theme-color" content="#FFD9E6">
+  <title>ママへ 🎁</title>
+  <meta property="og:title" content="ママへ 🎁">
+  <meta property="og:description" content="タップしてひらいてね">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/opening.css">
+  <link rel="stylesheet" href="css/cake.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/sugoi.css">
+  <link rel="stylesheet" href="css/letter.css">
+</head>
+<body>
+  <!-- オープニングのプレゼント箱（中身は js/opening.js が作ります） -->
+  <div id="gift" class="gift"></div>
+
+  <!-- 上の「いま◯km」バー -->
+  <div id="runbar" class="runbar" aria-hidden="true"></div>
+
+  <main id="top" class="site">
+    <header id="hero" class="page page--hero"></header>
+    <section id="cake" class="page page--cake"></section>
+    <section id="sugoi" class="page page--sugoi"></section>
+    <section id="gohan" class="page page--gohan"></section>
+    <section id="kusuri" class="page page--kusuri"></section>
+    <section id="marathon" class="page page--marathon"></section>
+    <section id="banitore" class="page page--banitore"></section>
+    <section id="opanchu" class="page page--opanchu"></section>
+    <section id="family" class="page page--family"></section>
+    <section id="letter" class="page page--letter"></section>
+    <section id="ending" class="page page--ending"></section>
+  </main>
+
+  <button id="sound-toggle" class="sound-toggle" type="button" hidden></button>
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+  <div id="lightbox" class="lightbox" hidden></div>
+  <div id="draft-check" class="draft-check" hidden></div>
+
+  <noscript><p class="noscript">このページを見るには JavaScript をオンにしてね。</p></noscript>
+
+  <!-- 文章（ここだけ書きかえればOK） -->
+  <script defer src="content.js"></script>
+  <!-- 写真・動画の一覧（update-list を実行すると自動で作り直されます） -->
+  <script defer src="photos/list.js"></script>
+  <!-- しくみ -->
+  <script defer src="js/core.js"></script>
+  <script defer src="js/media.js"></script>
+  <script defer src="js/fx.js"></script>
+  <script defer src="js/sound.js"></script>
+  <script defer src="js/opening.js"></script>
+  <script defer src="js/runbar.js"></script>
+  <script defer src="js/cake.js"></script>
+  <script defer src="js/sugoi.js"></script>
+  <script defer src="js/gohan.js"></script>
+  <script defer src="js/kusuri.js"></script>
+  <script defer src="js/marathon.js"></script>
+  <script defer src="js/banitore.js"></script>
+  <script defer src="js/lightbox.js"></script>
+  <script defer src="js/gallery.js"></script>
+  <script defer src="js/letter.js"></script>
+  <script defer src="js/ending.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

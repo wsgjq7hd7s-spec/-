@@ -1,0 +1,378 @@
+/* 手紙（封筒と便箋）・エンディング */
+
+/* ---------- 封筒 ---------- */
+.page--letter { text-align: center; }
+
+.env-stage {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  padding-top: 6px;
+}
+
+.envelope {
+  position: relative;
+  display: block;
+  width: min(88%, 340px);
+  aspect-ratio: 1.5;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.env-body {
+  position: absolute;
+  inset: 0;
+  perspective: 900px;
+  animation: env-float 3.6s ease-in-out infinite;
+}
+
+@keyframes env-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+.env-body > span { position: absolute; }
+
+.env-back {
+  inset: 0;
+  z-index: 0;
+  border-radius: 14px;
+  background: #f49bbd;
+  box-shadow: 0 18px 28px -14px rgba(110, 42, 77, 0.55);
+}
+
+/* 中の便箋（あけると上に出てくる） */
+.env-peek {
+  left: 8%;
+  right: 8%;
+  top: 7%;
+  bottom: 10%;
+  z-index: 2;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 13px, rgba(255, 158, 196, 0.55) 13px 14px) 14px 22px / calc(100% - 28px) 60% no-repeat,
+    #fffaf3;
+  transition: transform 0.7s cubic-bezier(0.2, 1.2, 0.4, 1) 0.3s;
+}
+
+/* 手前のポケット（V の切りこみ） */
+.env-front {
+  inset: 0;
+  z-index: 3;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.35) 0 2px, transparent 3px) 0 0 / 22px 22px,
+    #ffc1d7;
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* ふた */
+.env-flap {
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 5;
+  height: 60%;
+  border-radius: 14px 14px 0 0;
+  background: #ffadcb;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0;
+  transition: transform 0.55s ease, z-index 0s linear 0.25s;
+}
+
+.env-to {
+  left: 0;
+  right: 0;
+  bottom: 10%;
+  z-index: 4;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: var(--hot-deep);
+}
+
+/* ハートのシール */
+.env-seal {
+  left: 50%;
+  top: 60%;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, #ff86b1, #e8357a 70%);
+  box-shadow: 0 3px 0 rgba(150, 20, 70, 0.3), inset 0 0 0 3px rgba(255, 255, 255, 0.3);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.env-hint {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--berry-soft);
+}
+
+.page--letter.is-open .env-body { animation: none; }
+.page--letter.is-open .env-flap { z-index: 1; transform: rotateX(180deg); }
+.page--letter.is-open .env-seal { opacity: 0; transform: scale(0.2) rotate(40deg); }
+.page--letter.is-open .env-peek { transform: translateY(-46%); }
+
+/* ---------- 便箋 ---------- */
+.paper {
+  position: relative;
+  max-width: 460px;
+  margin: 10px auto 0;
+  padding: 40px 22px 24px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 92% 6%, rgba(255, 200, 221, 0.5) 0 26px, transparent 27px),
+    #fffdf8;
+  box-shadow: 0 0 0 1px rgba(110, 42, 77, 0.08), 0 20px 34px -18px rgba(110, 42, 77, 0.55);
+  animation: paper-up 0.75s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+
+.paper:focus { outline: none; }
+
+/* マスキングテープ */
+.paper::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 96px;
+  height: 24px;
+  margin-left: -48px;
+  background-color: rgba(255, 158, 196, 0.7);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0 2.5px, transparent 3px);
+  background-size: 12px 12px;
+  rotate: -4deg;
+}
+
+@keyframes paper-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+}
+
+.letter-to {
+  margin: 0 0 4px;
+  font-size: 1.18rem;
+  font-weight: 900;
+  color: var(--hot-deep);
+}
+
+.letter-body {
+  min-height: 8.6em;
+  font-size: 1.02rem;
+  line-height: 2.15;
+  color: var(--berry);
+  overflow-wrap: anywhere;
+  background-image: repeating-linear-gradient(180deg, transparent 0 calc(2.15em - 1px), rgba(255, 158, 196, 0.55) calc(2.15em - 1px) 2.15em);
+}
+
+/* 書いている途中のカーソル */
+.letter-body.is-typing::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.18em;
+  background: var(--hot);
+  animation: caret 0.9s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+.letter-from {
+  margin: 18px 0 0;
+  font-size: 1.05rem;
+  font-weight: 900;
+  text-align: right;
+  color: var(--berry);
+  animation: from-in 0.8s ease both;
+}
+
+@keyframes from-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+.letter-skip {
+  display: flex;
+  margin: 20px auto 0;
+}
+
+/* ---------- エンディング ---------- */
+.page--ending {
+  overflow: hidden;
+  text-align: center;
+}
+
+.ending-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 24px;
+}
+
+/* 長い文章が入っても、画面の幅より広がらないように */
+.ending-inner > * {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ending-sticker {
+  top: -30px;
+  right: 2px;
+  transform: rotate(12deg);
+}
+
+.ending-photo {
+  position: relative;
+  width: min(84%, 340px);
+  margin: 12px 0 0;
+  padding: 10px 10px 36px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 20px 30px -12px rgba(40, 0, 40, 0.5);
+  rotate: -3deg;
+}
+
+.ending-photo::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  z-index: 4;
+  width: 84px;
+  height: 24px;
+  margin-left: -42px;
+  background-color: rgba(255, 214, 102, 0.8);
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0 6px, transparent 6px 12px);
+  rotate: 4deg;
+  pointer-events: none;
+}
+
+.ending-photo .tile-media,
+.ending-photo .ph {
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+}
+
+.ending-title {
+  margin: 4px 0 0;
+  font-size: clamp(2rem, 9vw, 2.8rem);
+  line-height: 1.3;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.ending-message {
+  max-width: min(26em, 100%);
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.secret-btn {
+  color: var(--berry);
+  background: linear-gradient(180deg, #ffe58a, #ffc43d);
+  box-shadow: 0 6px 0 #d4950f, 0 10px 18px rgba(80, 30, 0, 0.25);
+}
+
+.secret-btn:active { box-shadow: 0 2px 0 #d4950f, 0 6px 12px rgba(80, 30, 0, 0.25); }
+
+.secret {
+  max-width: 28em;
+  padding: 20px 22px;
+  border-radius: 22px;
+  font-weight: 700;
+  line-height: 1.9;
+  color: var(--berry);
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--gold), 0 10px 0 3px rgba(0, 0, 0, 0.12);
+  overflow-wrap: anywhere;
+}
+
+.secret:focus { outline: none; }
+.secret.is-shown { animation: secret-pop 0.6s cubic-bezier(0.2, 1.5, 0.4, 1); }
+
+@keyframes secret-pop {
+  from { opacity: 0; transform: scale(0.6) rotate(-6deg); }
+}
+
+.ending-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ending-footer {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  opacity: 0.92;
+}
+
+/* 背景で光る星 */
+.ending-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sky-star {
+  position: absolute;
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.85);
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+
+.sky-star.s0 { left: 8%; top: 9%; }
+.sky-star.s1 { left: 86%; top: 14%; color: #ffd6ea; animation-delay: 0.6s; }
+.sky-star.s2 { left: 14%; top: 38%; font-size: 0.9rem; animation-delay: 1.2s; }
+.sky-star.s3 { left: 90%; top: 44%; animation-delay: 0.3s; }
+.sky-star.s4 { left: 6%; top: 66%; color: #ffd6ea; animation-delay: 1.8s; }
+.sky-star.s5 { left: 82%; top: 72%; font-size: 0.9rem; animation-delay: 0.9s; }
+.sky-star.s6 { left: 26%; top: 90%; animation-delay: 1.5s; }
+.sky-star.s7 { left: 70%; top: 93%; color: #ffd6ea; animation-delay: 2.1s; }
+.sky-star.s8 { left: 50%; top: 3%; font-size: 0.8rem; animation-delay: 2.4s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* ---------- 動きを控えめにする設定 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .env-body,
+  .paper,
+  .letter-from,
+  .secret.is-shown,
+  .sky-star,
+  .letter-body.is-typing::after { animation: none; }
+  .env-flap,
+  .env-seal,
+  .env-peek { transition: none; }
+}

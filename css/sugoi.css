@@ -1,0 +1,928 @@
+/* ママのすごいところ：インデックス・メニュー表・薬袋と処方箋・マラソンコース・バニトレ */
+
+/* ---------- 4つのコーナーへ（手帳のインデックス） ---------- */
+.chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 20px;
+  font-size: 1.02rem;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--berry);
+  text-decoration: none;
+  background: var(--chip, #fff);
+  box-shadow: 0 0 0 2.5px var(--ring, var(--rose)), 0 6px 0 2.5px rgba(110, 42, 77, 0.12);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chip:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 2.5px var(--ring, var(--rose)), 0 2px 0 2.5px rgba(110, 42, 77, 0.12);
+}
+
+.chip-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--ring, var(--rose));
+}
+
+.chip::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: -4px 2px 0 auto;
+  border-right: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  rotate: 45deg;
+  opacity: 0.4;
+}
+
+.chip--gohan { --chip: #fff2b8; --ring: #f6c845; }
+.chip--kusuri { --chip: #d6f6e8; --ring: #62cfa1; }
+.chip--marathon { --chip: #dbeeff; --ring: #7cb8ee; }
+.chip--banitore { --chip: #ebe1ff; --ring: #a989f2; }
+
+/* ---------- ママごはん ベスト5（喫茶店のメニュー表） ---------- */
+.menu {
+  position: relative;
+  margin: 36px 2px 0;
+  padding: 40px 20px 24px;
+  border-radius: 26px;
+  background: #fffdf3;
+  box-shadow:
+    0 0 0 3px var(--hot),
+    inset 0 0 0 8px #fffdf3,
+    inset 0 0 0 10px var(--blush),
+    0 10px 0 3px rgba(232, 53, 122, 0.14);
+}
+
+.menu-shop {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin: 0;
+  padding: 5px 20px;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--hot);
+  box-shadow: 0 0 0 3px #fffdf3, 0 0 0 5px var(--hot), 0 7px 0 5px rgba(232, 53, 122, 0.14);
+  translate: -50% -50%;
+}
+
+.menu-shop span::before,
+.menu-shop span::after {
+  content: "✦";
+  margin: 0 0.5em;
+  font-size: 0.8em;
+  color: var(--lemon);
+}
+
+.menu-note {
+  margin: 0;
+  font-size: 0.84rem;
+  text-align: center;
+  color: var(--berry-soft);
+}
+
+.menu-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 2px;
+  border-bottom: 2px dotted var(--rose);
+}
+
+.menu-item:last-child { border-bottom: 0; }
+
+.menu-rank {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--hot-deep);
+  background: #fff;
+  box-shadow: 0 0 0 2.5px var(--rose), 0 3px 0 2.5px rgba(232, 53, 122, 0.12);
+}
+
+.menu-item:nth-child(2) .menu-rank { color: #fff; background: #8792a8; box-shadow: 0 3px 0 rgba(60, 70, 90, 0.25); }
+.menu-item:nth-child(3) .menu-rank { color: #fff; background: #c97d4a; box-shadow: 0 3px 0 rgba(120, 60, 20, 0.25); }
+
+.menu-item.is-first {
+  margin: 8px -10px 0;
+  padding: 18px 12px 16px;
+  border-radius: 18px;
+  border-bottom: 0;
+  background: linear-gradient(180deg, #fff6c9, #fffbe6);
+}
+
+.menu-item.is-first + .menu-item { border-top: 0; }
+
+.menu-item.is-first .menu-rank {
+  width: 50px;
+  height: 50px;
+  font-size: 1.45rem;
+  color: var(--berry);
+  background: linear-gradient(140deg, #ffe58a, #ffbf3a);
+  box-shadow: 0 0 0 3px #fff, 0 4px 0 3px rgba(200, 140, 20, 0.25);
+}
+
+.crown {
+  position: absolute;
+  top: -23px;
+  left: 50%;
+  font-size: 1.45rem;
+  line-height: 1;
+  translate: -50% 0;
+  rotate: -14deg;
+}
+
+.menu-body {
+  flex: 1;
+  min-width: 0;
+  padding-top: 5px;
+}
+
+.menu-name {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 900;
+  line-height: 1.45;
+  color: var(--berry);
+  overflow-wrap: anywhere;
+}
+
+.menu-item.is-first .menu-name {
+  font-size: 1.32rem;
+  color: var(--hot-deep);
+}
+
+.menu-comment {
+  margin: 3px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--berry-soft);
+  overflow-wrap: anywhere;
+}
+
+/* お値段のハンコ */
+.menu-price {
+  display: flex;
+  justify-content: flex-end;
+  margin: 12px 0 0;
+}
+
+.menu-price span {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 4px double var(--hot-deep);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--hot-deep);
+  background: rgba(255, 255, 255, 0.55);
+  rotate: -6deg;
+}
+
+/* ママ弁当 */
+.bento {
+  margin-top: 48px;
+  text-align: center;
+}
+
+.sub-title {
+  margin: 0;
+  font-size: 1.28rem;
+  font-weight: 900;
+  color: var(--berry);
+}
+
+.sub-title span {
+  padding: 0 0.4em;
+  background: linear-gradient(transparent 58%, var(--lemon) 58%);
+}
+
+.sub-lead {
+  max-width: 30em;
+  margin: 10px auto 0;
+  font-size: 0.92rem;
+  color: var(--berry-soft);
+}
+
+/* ---------- 元気の処方箋（薬袋と処方箋） ---------- */
+.rx-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 16px;
+  align-items: start;
+  padding-top: 14px;
+}
+
+.rx-wrap { display: contents; }
+
+.rx--0 { --band: #2fae84; --band-deep: #1d8762; }
+.rx--1 { --band: #4597dc; --band-deep: #2c73b3; }
+.rx--2 { --band: #ec5c97; --band-deep: #cc3a76; }
+.rx--3 { --band: #9776e4; --band-deep: #7454c4; }
+
+.rx-grid.is-single .bag {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 220px);
+}
+
+.bag {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-height: 212px;
+  padding: 18px 12px 14px;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  color: var(--berry);
+  background: transparent;
+  cursor: pointer;
+  rotate: var(--r, 0deg);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.25s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.bag--0 { --r: -2deg; }
+.bag--1 { --r: 1.6deg; }
+.bag--2 { --r: 2deg; }
+.bag--3 { --r: -1.4deg; }
+
+/* 袋の紙 */
+.bag::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 3px 3px 14px 14px;
+  background:
+    linear-gradient(90deg, transparent 0 8px, rgba(110, 42, 77, 0.04) 8px 9px, transparent 9px) 0 0 / 100% 100%,
+    linear-gradient(180deg, #fff 0%, #fffcf9 100%);
+  box-shadow: 0 0 0 1.5px rgba(110, 42, 77, 0.1), 0 12px 18px -10px rgba(110, 42, 77, 0.45);
+}
+
+/* 袋の中の処方箋（あけると上からのぞく） */
+.bag::before {
+  content: "";
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 4px;
+  height: 46px;
+  z-index: -2;
+  border-radius: 4px 4px 0 0;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 9px, rgba(110, 42, 77, 0.12) 9px 10px) 10px 12px / calc(100% - 20px) 30px no-repeat,
+    #fff;
+  box-shadow: 0 0 0 1.5px rgba(110, 42, 77, 0.14);
+  transition: transform 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+/* 袋の口のギザギザ */
+.bag-lip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -7px;
+  height: 8px;
+  z-index: -1;
+  background: #fff;
+  -webkit-mask: conic-gradient(from 135deg at top, transparent, #000 1deg 89deg, transparent 90deg) 50% / 14px 100%;
+  mask: conic-gradient(from 135deg at top, transparent, #000 1deg 89deg, transparent 90deg) 50% / 14px 100%;
+}
+
+.bag-band {
+  display: block;
+  margin: 0 -12px;
+  padding: 4px 0 5px;
+  font-size: 1.02rem;
+  font-weight: 900;
+  letter-spacing: 0.55em;
+  text-indent: 0.55em;
+  text-align: center;
+  color: #fff;
+  background: var(--band);
+}
+
+.bag-name,
+.bag-from {
+  display: grid;
+  line-height: 1.35;
+}
+
+.bag-name {
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid rgba(110, 42, 77, 0.22);
+}
+
+.bag-name small,
+.bag-from small {
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--berry-soft);
+}
+
+.bag-name b {
+  font-size: 0.98rem;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.bag-from b {
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: var(--band-deep);
+  overflow-wrap: anywhere;
+}
+
+.bag-shop {
+  margin-top: auto;
+  font-size: 0.62rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--berry-soft);
+}
+
+.bag-tap {
+  position: absolute;
+  right: -8px;
+  bottom: 40px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--hot);
+  box-shadow: 0 3px 0 rgba(232, 53, 122, 0.25);
+  rotate: -8deg;
+  animation: tap-nudge 2.6s ease-in-out infinite;
+}
+
+@keyframes tap-nudge {
+  0%, 70%, 100% { translate: 0 0; }
+  80% { translate: 0 -5px; }
+  90% { translate: 0 0; }
+}
+
+.bag:active { transform: scale(0.97); }
+
+.rx-wrap.is-open .bag { transform: translateY(-3px); }
+.rx-wrap.is-open .bag::before { transform: translateY(-30px); }
+.rx-wrap.is-open .bag::after { box-shadow: 0 0 0 3px var(--band), 0 12px 18px -10px rgba(110, 42, 77, 0.45); }
+.rx-wrap.is-open .bag-tap { display: none; }
+
+/* 処方箋カード */
+.rx {
+  grid-column: 1 / -1;
+  position: relative;
+  margin-top: -8px;
+  padding: 20px 18px 18px;
+  border-radius: 6px;
+  color: var(--berry);
+  background: #fff;
+  box-shadow: 0 0 0 1.5px rgba(110, 42, 77, 0.12), 0 18px 30px -16px rgba(110, 42, 77, 0.5);
+  transform-origin: 50% 0;
+  animation: rx-out 0.55s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+@keyframes rx-out {
+  from {
+    opacity: 0;
+    transform: translateY(-34px) scale(0.92) rotate(-2deg);
+  }
+}
+
+.rx-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 4px double var(--band-deep);
+}
+
+.rx-title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 0.6em;
+  color: var(--band-deep);
+}
+
+.rx-no {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--berry-soft);
+}
+
+.rx-meta,
+.rx-drug {
+  margin: 0;
+}
+
+.rx-row {
+  display: grid;
+  grid-template-columns: 5.6em minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px dashed rgba(110, 42, 77, 0.2);
+}
+
+.rx-row dt {
+  font-size: 0.74rem;
+  color: var(--berry-soft);
+}
+
+.rx-row dd {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.rx-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 10px;
+  margin-top: 10px;
+}
+
+.rx-rp {
+  margin: 4px 0 0;
+  font-size: 1.15rem;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--band-deep);
+}
+
+.rx-drug .rx-row:first-child dd {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--band-deep);
+}
+
+.rx-msg {
+  margin-top: 14px;
+  padding: 4px 4px 0;
+  background: repeating-linear-gradient(180deg, transparent 0 31px, rgba(255, 158, 196, 0.45) 31px 32px);
+}
+
+.rx-msg-text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 32px;
+  overflow-wrap: anywhere;
+}
+
+.rx-from {
+  margin: 0;
+  font-weight: 900;
+  line-height: 32px;
+  text-align: right;
+  color: var(--band-deep);
+}
+
+.rx-from span {
+  font-size: 0.8em;
+  color: var(--berry-soft);
+}
+
+.rx-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.rx-pharmacy {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--berry-soft);
+}
+
+/* 「お大事に」のハンコ */
+.rx-stamp {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 74px;
+  height: 74px;
+  border: 3px solid #e2455f;
+  border-radius: 50%;
+  font-size: 0.78rem;
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: center;
+  color: #e2455f;
+  box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3.5px #e2455f;
+  rotate: -14deg;
+  opacity: 0.88;
+}
+
+.rx-close {
+  display: flex;
+  margin: 16px auto 0;
+}
+
+/* ---------- 思い出マラソン（縦のコース） ---------- */
+.course {
+  --p: 0;
+  position: relative;
+  margin-top: 10px;
+}
+
+.track {
+  position: relative;
+  padding: 6px 0 6px 54px;
+}
+
+.road {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 8px;
+  width: 32px;
+  border-radius: 16px;
+  background: #b8c7e8;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.55);
+}
+
+.road::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 50%;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(180deg, #fff 0 12px, transparent 12px 24px);
+}
+
+.runner {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--p) * (100% - 46px));
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  border-radius: 50%;
+  font-size: 1.55rem;
+  line-height: 1;
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--hot), 0 5px 0 3px rgba(232, 53, 122, 0.18);
+  transition: top 0.15s linear;
+}
+
+.runner span {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+.cps {
+  display: grid;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp { position: relative; }
+
+/* 道の上の地点 */
+.cp::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: -39px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px #3d8fe0;
+}
+
+.cp--start::before { box-shadow: 0 0 0 4px #2fae84; }
+.cp--goal::before { box-shadow: 0 0 0 4px var(--hot); }
+
+.cp-km {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin: 0 0 -13px 14px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: #fff;
+  background: #3d8fe0;
+  box-shadow: 0 3px 0 rgba(30, 80, 140, 0.25);
+  font-variant-numeric: tabular-nums;
+}
+
+.cp--start .cp-km { background: #22a077; }
+.cp--goal .cp-km { background: var(--hot-deep); }
+
+.cp-card {
+  padding: 22px 16px 16px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 0 0 2px #bfdcfa, 0 7px 0 2px rgba(61, 143, 224, 0.14);
+}
+
+.cp--goal .cp-card { box-shadow: 0 0 0 2.5px var(--rose), 0 7px 0 2.5px rgba(232, 53, 122, 0.14); }
+
+.cp-label {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: var(--berry);
+  background: var(--lemon);
+}
+
+.cp-title {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 900;
+  line-height: 1.5;
+  color: var(--berry);
+  overflow-wrap: anywhere;
+}
+
+.cp-text {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.cp-photo {
+  margin: 12px 0 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.cp-photo .tile-media { aspect-ratio: 4 / 3; }
+
+/* ゴールテープ */
+.finish {
+  position: relative;
+  padding: 26px 0 0;
+  text-align: center;
+}
+
+.tape {
+  position: relative;
+  height: 30px;
+  margin: 0 12px;
+}
+
+.tape::before,
+.tape::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  width: 8px;
+  height: 42px;
+  border-radius: 4px;
+  background: var(--gold);
+  box-shadow: 0 3px 0 rgba(180, 120, 0, 0.25);
+}
+
+.tape::before { left: -4px; }
+.tape::after { right: -4px; }
+
+.tape span {
+  position: absolute;
+  top: 9px;
+  width: 50%;
+  height: 10px;
+  border-radius: 5px;
+  background: repeating-linear-gradient(90deg, var(--hot) 0 14px, #fff 14px 28px);
+  box-shadow: 0 2px 0 rgba(232, 53, 122, 0.25);
+  transition: transform 1s cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+
+.tape-l { left: 0; transform-origin: 0 50%; }
+.tape-r { right: 0; transform-origin: 100% 50%; }
+
+.course.is-finished .tape-l { transform: rotate(16deg) scaleX(0.66); }
+.course.is-finished .tape-r { transform: rotate(-16deg) scaleX(0.66); }
+
+.finish-text {
+  margin: 40px 0 0;
+  font-size: clamp(1.7rem, 7.6vw, 2.2rem);
+  line-height: 1.3;
+}
+
+.course.is-finished .finish-text { animation: finish-pop 0.7s cubic-bezier(0.2, 1.5, 0.4, 1); }
+
+@keyframes finish-pop {
+  0% { transform: scale(0.6); }
+  100% { transform: none; }
+}
+
+/* ---------- 今日のバニトレ カウンター ---------- */
+.bt {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.bt-ring {
+  --p: 0;
+  display: grid;
+  place-content: center;
+  width: min(66vw, 236px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, #fff calc(100% - 20px), transparent calc(100% - 19px)),
+    conic-gradient(var(--hot) calc(var(--p) * 360deg), #e4d8ff 0);
+  box-shadow: 0 8px 0 rgba(150, 110, 230, 0.18);
+}
+
+.bt-ring.is-done {
+  background:
+    radial-gradient(closest-side, #fff calc(100% - 20px), transparent calc(100% - 19px)),
+    conic-gradient(from -90deg, var(--gold), var(--hot), #b48cff, var(--gold));
+}
+
+.bt-num {
+  margin: 0;
+  line-height: 1;
+  color: var(--hot-deep);
+}
+
+.bt-count {
+  font-size: 4.3rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.bt-unit {
+  margin-left: 4px;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.bt-goal {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--berry-soft);
+}
+
+.bt-button {
+  position: relative;
+  width: min(78vw, 290px);
+  min-height: 86px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(150, 20, 70, 0.35);
+  background: radial-gradient(120% 95% at 30% 18%, #ff94c0 0%, var(--hot) 52%, var(--hot-deep) 100%);
+  box-shadow:
+    0 9px 0 #c42a66,
+    0 18px 26px rgba(232, 53, 122, 0.32),
+    inset 0 5px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -6px 0 rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.bt-button:active {
+  transform: translateY(7px);
+  box-shadow:
+    0 2px 0 #c42a66,
+    0 8px 14px rgba(232, 53, 122, 0.3),
+    inset 0 5px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -6px 0 rgba(0, 0, 0, 0.08);
+}
+
+.bt-button.is-boing .bt-button-text {
+  display: inline-block;
+  animation: boing 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+@keyframes boing {
+  30% { transform: scale(1.18, 0.82); }
+  60% { transform: scale(0.94, 1.08); }
+  100% { transform: none; }
+}
+
+.bt-plus {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  color: var(--hot-deep);
+  text-shadow: 2px 0 0 #fff, -2px 0 0 #fff, 0 2px 0 #fff, 0 -2px 0 #fff;
+  pointer-events: none;
+  translate: -50% 0;
+  animation: plus-up 0.9s ease-out forwards;
+}
+
+@keyframes plus-up {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-58px); }
+}
+
+.bt-msg {
+  min-height: 1.6em;
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 900;
+  color: var(--hot-deep);
+}
+
+.bt-msg.is-pop { animation: msg-pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1); }
+
+@keyframes msg-pop {
+  from { transform: scale(0.6); opacity: 0; }
+}
+
+.bt-total {
+  margin: -6px 0 0;
+  font-size: 0.9rem;
+  color: var(--berry-soft);
+}
+
+.bt-total b {
+  margin: 0 0.3em;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--berry);
+  font-variant-numeric: tabular-nums;
+}
+
+.bt-reset { opacity: 0.85; }
+
+/* ---------- 動きを控えめにする設定 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .bag,
+  .bag::before,
+  .tape span,
+  .runner { transition: none; }
+  .bag-tap,
+  .rx,
+  .course.is-finished .finish-text,
+  .bt-msg.is-pop { animation: none; }
+}

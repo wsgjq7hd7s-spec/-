@@ -1,0 +1,421 @@
+/* =============================================================
+   1. オープニング（プレゼント箱）・いちばん上・画面に浮かぶパーツ
+   ============================================================= */
+html.is-locked,
+html.is-locked body { overflow: hidden; }
+
+/* ---------- プレゼントの包み紙（全画面） ---------- */
+.gift.is-ready {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 5px, transparent 5.6px) 0 0 / 46px 46px,
+    radial-gradient(circle, rgba(255, 255, 255, 0.55) 0 3px, transparent 3.6px) 23px 23px / 46px 46px,
+    radial-gradient(120% 80% at 50% 42%, #ffd3e3 0%, #ffb3cf 58%, #ff94bb 100%);
+  touch-action: none;
+  overscroll-behavior: none;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.gift.is-opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gift-stage {
+  display: grid;
+  justify-items: center;
+  gap: 38px;
+  padding: 24px;
+}
+
+/* ---------- 箱 ---------- */
+.gift-box {
+  position: relative;
+  width: 210px;
+  height: 200px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  animation: wiggle 2.8s ease-in-out infinite;
+}
+
+.gift-body {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 132px;
+  border-radius: 10px 10px 18px 18px;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 15px), var(--hot) calc(50% - 15px), var(--hot) calc(50% + 15px), transparent calc(50% + 15px)),
+    radial-gradient(circle, var(--blush) 0 6px, transparent 6.6px) 0 0 / 28px 28px,
+    #fff;
+  box-shadow:
+    inset 0 -12px 0 rgba(232, 53, 122, 0.08),
+    0 10px 0 rgba(232, 53, 122, 0.2),
+    0 26px 34px rgba(232, 53, 122, 0.28);
+}
+
+.gift-lid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 38px;
+  z-index: 2;
+  height: 42px;
+  border-radius: 10px;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 16px), var(--hot) calc(50% - 16px), var(--hot) calc(50% + 16px), transparent calc(50% + 16px)),
+    #fff;
+  box-shadow: 0 7px 0 rgba(232, 53, 122, 0.16);
+  transform-origin: 30% 100%;
+}
+
+/* リボンの結び目 */
+.gift-lid::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  width: 26px;
+  height: 22px;
+  margin-left: -13px;
+  border-radius: 9px;
+  background: var(--hot-deep);
+}
+
+.gift-bow {
+  position: absolute;
+  left: 50%;
+  top: -36px;
+}
+
+.gift-bow::before,
+.gift-bow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 50px;
+  height: 36px;
+  border: 10px solid var(--hot);
+  border-radius: 55% 45% 45% 55% / 60% 60% 40% 40%;
+  background: var(--blush);
+}
+
+.gift-bow::before { right: 6px; transform: rotate(-16deg); }
+.gift-bow::after { left: 6px; transform: rotate(16deg) scaleX(-1); }
+
+/* 「ママへ」の札 */
+.gift-tag {
+  position: absolute;
+  right: -10px;
+  top: 104px;
+  z-index: 3;
+  padding: 6px 13px 7px 22px;
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--hot-deep);
+  background: #fffef4;
+  border-radius: 6px 14px 14px 6px;
+  box-shadow: 0 0 0 2px var(--rose), 0 5px 0 2px rgba(232, 53, 122, 0.16);
+  transform: rotate(9deg);
+}
+
+.gift-tag::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: var(--rose);
+}
+
+.gift-hint span {
+  display: inline-block;
+  padding: 0.55em 1.4em;
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: var(--hot-deep);
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px var(--rose), 0 7px 0 3px rgba(232, 53, 122, 0.18);
+  animation: breathe 1.6s ease-in-out infinite;
+}
+
+.gift-hint span::before { content: "♡ "; color: var(--hot); }
+
+/* あける動き */
+.gift-box.is-opening { animation: none; }
+.gift-box.is-opening .gift-lid { animation: lid-off 0.75s cubic-bezier(0.3, 0.9, 0.3, 1) forwards; }
+.gift-box.is-opening .gift-body { animation: squish 0.5s ease; }
+.gift-box.is-opening .gift-tag { animation: tag-drop 0.7s ease forwards; }
+
+@keyframes wiggle {
+  0%, 62%, 100% { transform: rotate(0); }
+  68% { transform: rotate(-5deg) scale(1.03); }
+  74% { transform: rotate(5deg) scale(1.03); }
+  80% { transform: rotate(-3deg); }
+  86% { transform: rotate(2deg); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes lid-off {
+  0% { transform: none; }
+  30% { transform: translateY(-26px) rotate(-6deg); }
+  100% { transform: translate(-60px, -260px) rotate(-40deg); opacity: 0; }
+}
+
+@keyframes squish {
+  0%, 100% { transform: none; }
+  35% { transform: scale(1.08, 0.9); }
+  70% { transform: scale(0.97, 1.04); }
+}
+
+@keyframes tag-drop {
+  to { transform: translateY(40px) rotate(30deg); opacity: 0; }
+}
+
+/* ---------- いちばん上（ヒーロー） ---------- */
+.page--hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 104px var(--pad) 120px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-late {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 0.35em 1.1em;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--berry-soft);
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: var(--pop);
+  transform: rotate(-4deg);
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(2rem, 9.2vw, 3.1rem);
+  line-height: 1.5;
+}
+
+.hero-title .char { display: inline-block; }
+
+.is-live .hero-title .char {
+  animation: pop-in 0.75s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  animation-delay: calc(var(--i) * 55ms + 0.15s);
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(28px) scale(0.3) rotate(-14deg); }
+  to { opacity: 1; transform: none; }
+}
+
+.hero-date span {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 0.28em 1.2em 0.32em;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: #fff;
+  background: var(--hot);
+  border-radius: 999px;
+  box-shadow: 0 5px 0 var(--hot-deep);
+}
+
+.hero-message {
+  max-width: 22em;
+  margin: 26px auto 0;
+}
+
+.hero-scroll {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30px;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--berry-soft);
+}
+
+.hero-scroll span::after {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: 8px auto 0;
+  border-right: 3px solid var(--hot);
+  border-bottom: 3px solid var(--hot);
+  transform: rotate(45deg);
+  animation: nudge 1.4s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 6px; }
+}
+
+.hero-deco .deco {
+  position: absolute;
+  z-index: 1;
+  line-height: 1;
+  text-shadow: 0 3px 0 rgba(232, 53, 122, 0.15);
+  animation: float 7s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-14px) rotate(6deg); }
+}
+
+.page--hero .sticker {
+  z-index: 3;
+  width: 84px;
+  height: 84px;
+}
+
+.hero-sticker--l { left: 5%; top: 15%; transform: rotate(-10deg); }
+.hero-sticker--r { right: 5%; bottom: 16%; transform: rotate(9deg); }
+
+/* ---------- 上の「いま◯km」バー ---------- */
+.runbar {
+  position: fixed;
+  top: calc(8px + var(--safe-t));
+  left: 50%;
+  z-index: 80;
+  width: min(calc(100% - 24px), 496px);
+  transform: translate(-50%, -160%);
+  transition: transform 0.5s cubic-bezier(0.2, 1.3, 0.4, 1);
+  pointer-events: none;
+}
+
+.runbar.is-on { transform: translate(-50%, 0); }
+
+.rb-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 14px 7px 12px;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px rgba(255, 158, 196, 0.7), 0 6px 16px rgba(232, 53, 122, 0.14);
+}
+
+.rb-track {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 99px;
+  background: repeating-linear-gradient(90deg, #ffd3e3 0 8px, #fff 8px 14px);
+}
+
+.rb-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--p, 0) * 100%);
+  border-radius: inherit;
+  background: var(--hot);
+}
+
+.rb-runner {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--p, 0) * 100%);
+  font-size: 19px;
+  line-height: 1;
+  transform: translate(-50%, -62%) scaleX(-1);
+}
+
+.rb-flag {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  font-size: 14px;
+  line-height: 1;
+  transform: translate(70%, -70%);
+}
+
+.rb-text {
+  flex: none;
+  min-width: 5.2em;
+  text-align: right;
+  font-weight: 900;
+  font-size: 0.84rem;
+  color: var(--hot-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.rb-unit {
+  margin-left: 1px;
+  font-size: 0.72rem;
+}
+
+.runbar.is-goal .rb-inner { background: var(--hot); }
+.runbar.is-goal .rb-text { color: #fff; }
+.runbar.is-goal .rb-track { background: rgba(255, 255, 255, 0.5); }
+.runbar.is-goal .rb-fill { background: #fff; }
+
+/* ---------- 音のON/OFF ---------- */
+.sound-toggle {
+  position: fixed;
+  right: 14px;
+  bottom: calc(14px + var(--safe-b));
+  z-index: 85;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  font-size: 22px;
+  line-height: 1;
+  background: #fff;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.5px var(--rose), 0 6px 0 2.5px rgba(232, 53, 122, 0.18);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.sound-toggle.is-off { background: #f6eef2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-box,
+  .gift-hint span,
+  .hero-scroll span::after,
+  .hero-deco .deco,
+  .is-live .hero-title .char { animation: none; }
+  .gift-box.is-opening .gift-lid,
+  .gift-box.is-opening .gift-body,
+  .gift-box.is-opening .gift-tag { animation: none; }
+  .runbar { transition: none; }
+}

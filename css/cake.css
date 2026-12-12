@@ -1,0 +1,353 @@
+/* =============================================================
+   2. ケーキ（CSS で描いたケーキ。ろうそくの火はボタン）
+   ============================================================= */
+.cake-stage {
+  display: grid;
+  place-items: center;
+  padding-top: 12px;
+}
+
+.cake {
+  --wind: 0;
+  position: relative;
+  width: 270px;
+  height: 262px;
+}
+
+/* お皿 */
+.plate {
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  bottom: 0;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--rose), 0 8px 0 3px rgba(232, 53, 122, 0.16);
+}
+
+.tier {
+  position: absolute;
+  left: 50%;
+  border-radius: 18px 18px 22px 22px;
+}
+
+/* 下の段：いちごのスポンジ＋生クリームのたれ */
+.tier--bottom {
+  bottom: 15px;
+  z-index: 1;
+  width: 250px;
+  height: 100px;
+  margin-left: -125px;
+  background:
+    linear-gradient(180deg, transparent 52%, #fff 52% 60%, transparent 60%),
+    linear-gradient(180deg, #ffb6cf, #ff9cbf);
+  box-shadow: inset 0 -8px 0 rgba(232, 53, 122, 0.14);
+}
+
+.tier--bottom::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 30px;
+  border-radius: 18px 18px 0 0;
+  background: #fff;
+  -webkit-mask:
+    linear-gradient(#000, #000) 0 0 / 100% 12px no-repeat,
+    radial-gradient(circle at 50% 0, #000 11px, transparent 11.5px) 0 10px / 25px 20px repeat-x;
+  mask:
+    linear-gradient(#000, #000) 0 0 / 100% 12px no-repeat,
+    radial-gradient(circle at 50% 0, #000 11px, transparent 11.5px) 0 10px / 25px 20px repeat-x;
+}
+
+/* 上の段：ホイップ＋いちごソース＋カラフルな粒 */
+.tier--top {
+  bottom: 106px;
+  z-index: 2;
+  width: 180px;
+  height: 78px;
+  margin-left: -90px;
+  background:
+    radial-gradient(circle, #ff9ec4 0 2px, transparent 2.5px) 10px 30px / 34px 22px,
+    radial-gradient(circle, #bdefd9 0 2px, transparent 2.5px) 26px 44px / 38px 24px,
+    radial-gradient(circle, #ffc94d 0 2px, transparent 2.5px) 4px 52px / 30px 20px,
+    #fffafc;
+  box-shadow: inset 0 -7px 0 rgba(232, 53, 122, 0.1);
+}
+
+.tier--top::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 26px;
+  border-radius: 18px 18px 0 0;
+  background: var(--hot);
+  -webkit-mask:
+    linear-gradient(#000, #000) 0 0 / 100% 9px no-repeat,
+    radial-gradient(circle at 50% 0, #000 9px, transparent 9.5px) 0 8px / 22px 18px repeat-x;
+  mask:
+    linear-gradient(#000, #000) 0 0 / 100% 9px no-repeat,
+    radial-gradient(circle at 50% 0, #000 9px, transparent 9.5px) 0 8px / 22px 18px repeat-x;
+}
+
+/* いちご */
+.berry {
+  position: absolute;
+  top: -12px;
+  z-index: 3;
+  width: 24px;
+  height: 22px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.85) 0 1.2px, transparent 1.6px) 3px 4px / 7px 6px,
+    #ff4d7a;
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.08);
+}
+
+.berry::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 14px;
+  height: 7px;
+  margin-left: -7px;
+  border-radius: 50% 50% 40% 40%;
+  background: #5fc98f;
+}
+
+.berry:nth-child(1) { left: 6px; }
+.berry:nth-child(2) { left: 30px; top: -8px; }
+.berry:nth-child(3) { right: 30px; top: -8px; }
+.berry:nth-child(4) { right: 6px; }
+
+/* ---------- ろうそく ---------- */
+.candles {
+  position: absolute;
+  left: 50%;
+  bottom: 178px;
+  z-index: 3;
+  width: 180px;
+  margin-left: -90px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-end;
+}
+
+.candle {
+  --stripe: #ff9ec4;
+  position: relative;
+  width: 14px;
+  height: 52px;
+}
+
+.candle.c1 { --stripe: #9adfc0; }
+.candle.c2 { --stripe: #c7b3ff; }
+.candle.c3 { --stripe: #ffd84d; }
+.candle.c4 { --stripe: #9fd0ff; }
+
+.stick {
+  position: absolute;
+  left: 1px;
+  bottom: 0;
+  width: 12px;
+  height: 44px;
+  border-radius: 4px 4px 2px 2px;
+  background: repeating-linear-gradient(-45deg, var(--stripe) 0 6px, #fff 6px 12px);
+  box-shadow: inset -3px 0 0 rgba(0, 0, 0, 0.06);
+}
+
+.wick {
+  position: absolute;
+  left: 50%;
+  bottom: 44px;
+  width: 2px;
+  height: 8px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--berry);
+}
+
+/* 火（タップできる大きさのボタン） */
+.flame {
+  position: absolute;
+  left: 50%;
+  bottom: 48px;
+  width: 40px;
+  height: 58px;
+  margin-left: -20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.flame-fire {
+  position: relative;
+  width: 16px;
+  height: 28px;
+  transform-origin: 50% 92%;
+  transform: skewX(calc(var(--wind) * -26deg)) scale(calc(1 - var(--wind) * 0.4));
+  transition: transform 0.08s linear, opacity 0.25s ease;
+}
+
+.flame-fire::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse at 50% 74%, #fff 0 16%, #fff3a6 30%, #ffc94d 56%, #ff8a3d 84%);
+  box-shadow: 0 0 14px 5px rgba(255, 201, 77, 0.55), 0 0 34px 12px rgba(255, 160, 80, 0.22);
+  transform-origin: 50% 92%;
+  animation: flicker 0.9s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes flicker {
+  0% { transform: scale(1, 1) rotate(-2deg); }
+  40% { transform: scale(0.92, 1.08) rotate(2deg); }
+  100% { transform: scale(1.04, 0.95) rotate(-1deg); }
+}
+
+.candle.is-out .flame-fire {
+  opacity: 0;
+  transform: scale(0.2);
+}
+
+.candle.is-out .flame { cursor: default; }
+
+/* 消えたあとのけむり */
+.smoke {
+  position: absolute;
+  left: 50%;
+  bottom: 50px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.smoke::before,
+.smoke::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(160, 140, 155, 0.45);
+  opacity: 0;
+}
+
+.candle.is-out .smoke::before { animation: smoke 1.5s ease-out forwards; }
+.candle.is-out .smoke::after { animation: smoke 1.7s 0.2s ease-out forwards; }
+
+@keyframes smoke {
+  0% { opacity: 0.8; transform: translate(0, 0) scale(0.5); }
+  100% { opacity: 0; transform: translate(10px, -60px) scale(2.2); }
+}
+
+.cake.is-many .candle { width: 11px; }
+.cake.is-many .stick { width: 9px; }
+
+/* オルゴールが鳴っているあいだの音符 */
+.cake-notes span {
+  position: absolute;
+  left: calc(14% + var(--k) * 14%);
+  top: 20px;
+  z-index: 4;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--hot);
+  text-shadow: 0 2px 0 #fff, 0 -2px 0 #fff, 2px 0 0 #fff, -2px 0 0 #fff;
+  opacity: 0;
+}
+
+.cake.is-singing .cake-notes span {
+  animation: note-up 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--k) * 0.4s);
+}
+
+@keyframes note-up {
+  0% { opacity: 0; transform: translateY(20px) rotate(-10deg); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-70px) rotate(12deg); }
+}
+
+/* ---------- 操作 ---------- */
+.cake-controls {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.cake-mic.is-listening { background: var(--hot-deep); }
+
+.cake-meter {
+  --wind: 0;
+  width: 200px;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--rose);
+}
+
+.cake-meter span {
+  display: block;
+  width: calc(var(--wind) * 100%);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--rose), var(--hot));
+  transition: width 0.08s linear;
+}
+
+.cake-note {
+  min-height: 1.6em;
+  margin: 0;
+  font-size: 0.88rem;
+  text-align: center;
+  color: var(--berry-soft);
+}
+
+.cake-done {
+  margin: 26px auto 0;
+  max-width: 24em;
+  padding: 24px 20px 26px;
+  text-align: center;
+  background: #fff;
+  border-radius: 26px;
+  box-shadow: 0 0 0 3px var(--rose), 0 9px 0 3px rgba(232, 53, 122, 0.16);
+  animation: pop-card 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+.cake-done-title {
+  margin: 0 0 6px;
+  font-size: 2rem;
+  line-height: 1.4;
+}
+
+.cake-done-msg { margin: 0 0 18px; }
+
+@keyframes pop-card {
+  from { opacity: 0; transform: scale(0.7) rotate(-3deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flame-fire::before,
+  .cake.is-singing .cake-notes span,
+  .cake-done { animation: none; }
+  .cake.is-singing .cake-notes span { opacity: 1; }
+  .candle.is-out .smoke::before,
+  .candle.is-out .smoke::after { animation: none; }
+}

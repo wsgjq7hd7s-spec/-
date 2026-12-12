@@ -1,0 +1,478 @@
+/* 写真・動画・ギャラリー・拡大表示 */
+
+/* ---------- 写真・動画の部品 ---------- */
+.m-img,
+.m-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+  background: var(--milk-2);
+}
+
+.m-video {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* 自動で動かないときだけ出る「再生」ボタン */
+.m-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 4;
+  display: none;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--hot);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 3px var(--rose), 0 6px 14px rgba(110, 42, 77, 0.28);
+  cursor: pointer;
+}
+
+.m-play::before {
+  content: "";
+  margin-left: 5px;
+  border-left: 17px solid currentColor;
+  border-top: 11px solid transparent;
+  border-bottom: 11px solid transparent;
+}
+
+.m-video.needs-tap .m-play { display: grid; }
+
+.m-broken {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 8px;
+  border-radius: inherit;
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+.m-broken small {
+  display: block;
+  font-size: 0.62rem;
+  opacity: 0.7;
+}
+
+/* ---------- タイルの共通 ---------- */
+.gallery {
+  position: relative;
+  margin-top: 22px;
+}
+
+.tile {
+  position: relative;
+  margin: 0;
+  isolation: isolate;
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.tile-media {
+  position: relative;
+  overflow: hidden;
+  background: var(--milk-2);
+}
+
+/* タイル全体が「大きく見る」ボタン（再生ボタンはその上） */
+.tile-open {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tile-open:focus-visible {
+  outline: 3px solid var(--hot);
+  outline-offset: 4px;
+}
+
+.tile-cap {
+  margin: 0;
+  padding: 8px 2px 12px;
+  min-height: 2.9em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--berry);
+  overflow-wrap: anywhere;
+}
+
+/* 動画のしるし（家族のアルバム・ママ弁当） */
+.tile-live {
+  position: absolute;
+  left: 7px;
+  top: 7px;
+  z-index: 2;
+  padding: 1px 8px 1px 17px;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+  color: #fff;
+  background: var(--hot);
+  box-shadow: 0 2px 0 rgba(110, 42, 77, 0.2);
+}
+
+.tile-live::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: #fff;
+  animation: live-dot 1.3s ease-in-out infinite;
+}
+
+@keyframes live-dot {
+  50% { opacity: 0.25; }
+}
+
+/* ---------- おぱんちゅうさぎ：ステッカー帳（3列） ---------- */
+.gallery--sticker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 14px;
+  padding: 6px 2px;
+}
+
+.gallery--sticker .tile,
+.gallery--sticker .deco,
+.gallery--sticker .ph {
+  aspect-ratio: 1;
+}
+
+.gallery--sticker .tile {
+  padding: 5px;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--rose), 0 7px 0 1px rgba(232, 53, 122, 0.14);
+  rotate: var(--r, 0deg);
+}
+
+.gallery--sticker .tile-media {
+  height: 100%;
+  border-radius: 21px;
+}
+
+.gallery--sticker > :nth-child(6n + 1) { --r: -4deg; }
+.gallery--sticker > :nth-child(6n + 2) { --r: 3deg; }
+.gallery--sticker > :nth-child(6n + 3) { --r: -1.5deg; }
+.gallery--sticker > :nth-child(6n + 4) { --r: 2.5deg; }
+.gallery--sticker > :nth-child(6n + 5) { --r: -3deg; }
+.gallery--sticker > :nth-child(6n) { --r: 4deg; }
+
+.gallery--sticker .ph {
+  min-height: 0;
+  padding: 8px;
+  font-size: 0.66rem;
+  line-height: 1.4;
+  border-radius: 26px;
+  rotate: var(--r, 0deg);
+}
+
+.gallery--sticker .ph::before { font-size: 1.15rem; }
+
+/* すきまのシール（ハート・星） */
+.deco {
+  display: grid;
+  place-items: center;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--rose);
+  rotate: var(--r, 0deg);
+}
+
+.deco span {
+  text-shadow:
+    3px 0 0 #fff, -3px 0 0 #fff, 0 3px 0 #fff, 0 -3px 0 #fff,
+    2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff,
+    0 6px 0 rgba(232, 53, 122, 0.14);
+}
+
+.deco--1 { color: var(--gold); font-size: 2.3rem; }
+.deco--2 { color: #b79cff; font-size: 2.1rem; }
+
+/* ---------- 家族のアルバム：ポラロイド（2列・マステ） ---------- */
+.gallery--polaroid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px 16px;
+  padding: 16px 4px 4px;
+}
+
+.gallery--polaroid .tile {
+  padding: 9px 9px 0;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow:
+    0 1px 0 rgba(110, 42, 77, 0.06),
+    0 14px 22px -12px rgba(110, 42, 77, 0.45);
+  rotate: var(--r, 0deg);
+}
+
+.gallery--polaroid .tile-media { aspect-ratio: 1; }
+
+/* マスキングテープ */
+.gallery--polaroid .tile::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  z-index: 4;
+  width: 74px;
+  height: 22px;
+  margin-left: -37px;
+  background-color: var(--tape, rgba(255, 158, 196, 0.62));
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.38) 0 6px, transparent 6px 12px);
+  box-shadow: 0 1px 2px rgba(110, 42, 77, 0.12);
+  rotate: var(--tr, -5deg);
+  pointer-events: none;
+}
+
+.gallery--polaroid > :nth-child(4n + 1) { --r: -2.5deg; --tape: rgba(255, 158, 196, 0.62); --tr: -6deg; }
+.gallery--polaroid > :nth-child(4n + 2) { --r: 2deg; --tape: rgba(150, 226, 196, 0.7); --tr: 4deg; }
+.gallery--polaroid > :nth-child(4n + 3) { --r: 1.5deg; --tape: rgba(200, 180, 255, 0.72); --tr: -3deg; }
+.gallery--polaroid > :nth-child(4n) { --r: -2deg; --tape: rgba(255, 214, 102, 0.72); --tr: 6deg; }
+
+/* 奇数枚のときの最後の1枚はまんなかに */
+.gallery--polaroid > .tile:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 8px);
+}
+
+.gallery--polaroid .ph {
+  aspect-ratio: 1 / 1.2;
+  border-radius: 4px;
+  rotate: var(--r, 0deg);
+}
+
+/* ---------- ママ弁当：横にスクロール ---------- */
+.gallery--strip {
+  display: flex;
+  gap: 14px;
+  margin: 22px calc(var(--pad) * -1) 0;
+  padding: 8px var(--pad) 18px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--pad);
+  scrollbar-width: none;
+}
+
+.gallery--strip::-webkit-scrollbar { display: none; }
+
+.gallery--strip > * {
+  flex: 0 0 76%;
+  scroll-snap-align: start;
+}
+
+.gallery--strip .tile {
+  padding: 7px 7px 0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--lemon), 0 7px 0 1px rgba(232, 53, 122, 0.12);
+}
+
+.gallery--strip .tile-media {
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+}
+
+.gallery--strip .tile-cap { min-height: 0; padding: 7px 4px 10px; }
+
+.gallery--strip .ph { aspect-ratio: 16 / 11; }
+
+/* ---------- 拡大表示 ---------- */
+html.lb-lock,
+html.lb-lock body {
+  overflow: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: calc(10px + var(--safe-t)) 14px calc(14px + var(--safe-b));
+  color: #fff;
+  background:
+    radial-gradient(circle at 15% 8%, rgba(255, 158, 196, 0.32), transparent 42%),
+    radial-gradient(circle at 90% 95%, rgba(220, 203, 255, 0.22), transparent 45%),
+    rgba(62, 20, 44, 0.97);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  overscroll-behavior: contain;
+}
+
+.lightbox.is-open { opacity: 1; }
+
+.lb-top {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lb-close,
+.lb-prev,
+.lb-next {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--hot-deep);
+  background: #fff;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  font: inherit;
+}
+
+.lb-close span {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-top: -3px;
+}
+
+.lb-prev::before,
+.lb-next::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border-left: 4px solid currentColor;
+  border-bottom: 4px solid currentColor;
+  border-radius: 2px;
+}
+
+.lb-prev::before { margin-left: 6px; rotate: 45deg; }
+.lb-next::before { margin-right: 6px; rotate: -135deg; }
+
+.lb-close:active,
+.lb-prev:active,
+.lb-next:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.lb-stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 8px 0;
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+  transform: scale(0.94);
+  transition: transform 0.32s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.lightbox.is-open .lb-stage { transform: none; }
+
+.lb-stage > .m-img,
+.lb-stage > .m-video {
+  max-width: 100%;
+  border: 5px solid #fff;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+}
+
+.lb-stage > .m-img,
+.lb-stage > .m-video video {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 230px);
+  object-fit: contain;
+}
+
+@supports (height: 100svh) {
+  .lb-stage > .m-img,
+  .lb-stage > .m-video video { max-height: calc(100svh - 230px); }
+}
+
+.lb-stage > .m-video {
+  width: auto;
+  height: auto;
+  overflow: hidden;
+}
+
+.lb-stage > .m-video video { border-radius: 13px; }
+
+.lb-stage > .m-broken {
+  width: min(100%, 320px);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  font-size: 0.85rem;
+}
+
+.lb-foot {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.lb-caption {
+  max-width: 30em;
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.lb-caption mark.todo { color: var(--berry); }
+
+.lb-bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.lb-count {
+  min-width: 5.5em;
+  margin: 0;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- 動きを控えめにする設定 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tile { transition-delay: 0s; }
+  .tile-live::before { animation: none; }
+  .lightbox,
+  .lb-stage { transition: none; }
+  .lb-stage { transform: none; }
+}
